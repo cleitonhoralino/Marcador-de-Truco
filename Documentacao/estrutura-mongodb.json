@@ -1,0 +1,74 @@
+{
+  "projeto": "Marcador de Truco",
+  "descricao": "Exemplo demonstrativo da estrutura das coleções utilizadas no MongoDB. Todos os dados e identificadores abaixo são fictícios.",
+  "observacoes": [
+    "Os campos _id são representados em Extended JSON como ObjectId.",
+    "Os campos de data são representados em Extended JSON como Date.",
+    "usuarioId, criadorId e participantes armazenam os identificadores dos usuários como strings, conforme a implementação do backend.",
+    "senhaHash contém apenas um marcador ilustrativo. No banco real, o valor é um hash gerado por bcryptjs; nunca substitua por senha em texto puro.",
+    "Este arquivo documenta a estrutura e não deve ser importado como dados reais de produção sem adaptação."
+  ],
+  "colecoes": {
+    "usuarios": [
+      {
+        "_id": { "$oid": "656000000000000000000001" },
+        "nome": "Jogador Exemplo 1",
+        "email": "jogador1@example.com",
+        "senhaHash": "<hash-bcrypt-ficticio-nao-utilizavel>",
+        "criadoEm": { "$date": "2026-11-20T14:30:00.000Z" }
+      },
+      {
+        "_id": { "$oid": "656000000000000000000002" },
+        "nome": "Jogador Exemplo 2",
+        "email": "jogador2@example.com",
+        "senhaHash": "<hash-bcrypt-ficticio-nao-utilizavel>",
+        "criadoEm": { "$date": "2026-11-21T16:45:00.000Z" }
+      }
+    ],
+    "partidas": [
+      {
+        "_id": { "$oid": "657000000000000000000001" },
+        "partidaId": "partida-individual-exemplo-001",
+        "numeroPartida": 1,
+        "nomeNos": "Dupla Azul",
+        "nomeEles": "Dupla Vermelha",
+        "placarNos": 12,
+        "placarEles": 8,
+        "vencedor": "Dupla Azul",
+        "data": "30/11/2026, 15:20:00",
+        "criadaEm": { "$date": "2026-11-30T18:20:00.000Z" },
+        "usuarioId": "656000000000000000000001"
+      }
+    ],
+    "partidasCompartilhadas": [
+      {
+        "_id": { "$oid": "658000000000000000000001" },
+        "partidaId": "sala-compartilhada-exemplo-001",
+        "rodadaId": "rodada-exemplo-001",
+        "codigo": "A1B2C3D4",
+        "modalidade": "paulista",
+        "nomeNos": "Dupla Azul",
+        "nomeEles": "Dupla Vermelha",
+        "placar": [0, 0],
+        "valorMao": 1,
+        "equipeSolicitante": 0,
+        "pedido": null,
+        "aguardandoVencedor": false,
+        "maoDeDezAceita": false,
+        "maoDeDezPendente": false,
+        "partidaEncerrada": false,
+        "desfazerStack": [],
+        "mensagem": "Nova partida! Boa sorte!",
+        "criadorId": "656000000000000000000001",
+        "participantes": [
+          "656000000000000000000001",
+          "656000000000000000000002"
+        ],
+        "status": "ativa",
+        "versao": 3,
+        "criadaEm": { "$date": "2026-11-30T17:00:00.000Z" },
+        "atualizadaEm": { "$date": "2026-11-30T18:25:00.000Z" }
+      }
+    ]
+  }
+}
