@@ -831,23 +831,12 @@ return res.json({
   }
 });
 
-// CONSULTA: histÃ³rico antigo e partidas da conta autenticada.
-app.get('/api/partidas', autenticarOpcional, async (req, res) => {
+// CONSULTA: histórico exclusivo da conta autenticada.
+app.get('/api/partidas', autenticar, async (req, res) => {
   try {
-    const filtro = req.usuario
-      ? {
-          $or: [
-            { usuarioId: req.usuario.id },
-            { usuarioId: { $exists: false } },
-            { usuarioId: null },
-          ],
-        }
-      : {
-          $or: [
-            { usuarioId: { $exists: false } },
-            { usuarioId: null },
-          ],
-        };
+    const filtro = {
+  usuarioId: req.usuario.id,
+};
 
     const partidas = await partidasCollection
       .find(filtro, { projection: { usuarioId: 0 } })

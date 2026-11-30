@@ -1,57 +1,141 @@
-# Marcador de Truco
+# 🃏 Marcador de Truco
 
-Aplicativo mobile desenvolvido com React Native e Expo para registrar a pontuação de partidas de truco, acompanhar os resultados e consultar o histórico de partidas realizadas.
+Aplicativo desenvolvido com **React Native e Expo** para gerenciamento de partidas de Truco, permitindo controlar a pontuação, organizar equipes, acompanhar o histórico e compartilhar partidas entre jogadores utilizando dispositivos diferentes.
 
-## Objetivo
+O projeto contempla as modalidades **Truco Paulista e Truco Mineiro**, oferecendo recursos para partidas individuais e compartilhadas, com sincronização em tempo real.
 
-O projeto tem como objetivo disponibilizar uma interface simples e intuitiva para iniciar partidas, acompanhar a pontuação das equipes e consultar partidas anteriores, utilizando armazenamento local e integração com um banco de dados MongoDB.
+## 📱 Sobre o projeto
 
-## Funcionalidades implementadas
+O Marcador de Truco foi desenvolvido com o objetivo de facilitar o acompanhamento das partidas, substituindo o controle manual da pontuação por uma interface digital simples e intuitiva.
 
-- Tela inicial com acesso ao histórico e à criação de novas partidas.
-- Início e reinicialização de partidas.
-- Exibição da pontuação das equipes NÓS e ELES.
-- Controle dos valores de truco: 3, 6, 9 e 12 pontos.
-- Ações para adicionar e subtrair pontos.
-- Ações para aceitar e aumentar o valor do truco.
-- Identificação do vencedor da partida.
-- Histórico das partidas realizadas.
-- Persistência local dos dados utilizando AsyncStorage.
-- Backend para consulta e registro de partidas.
-- Integração com MongoDB para armazenamento remoto dos resultados.
-- Sincronização das partidas com o banco de dados e indicação do status da sincronização.
+A aplicação permite que os jogadores acompanhem o placar, realizem solicitações de truco, consultem as regras e mantenham o histórico dos resultados.
 
-## Tecnologias utilizadas
+Também possui um sistema de partidas compartilhadas, permitindo que dois jogadores acompanhem a mesma partida em dispositivos diferentes.
 
-### Aplicativo mobile
+## ✨ Funcionalidades
 
-- React Native
-- Expo
-- JavaScript
-- React Navigation
-- AsyncStorage
+### Autenticação
+- Cadastro de usuários.
+- Login com e-mail e senha.
+- Autenticação utilizando JWT.
+- Proteção das operações que exigem identificação do usuário.
+- Armazenamento seguro da sessão.
+
+### Partidas individuais
+- Seleção entre Truco Paulista e Truco Mineiro.
+- Identificação das equipes.
+- Adição e retirada de pontos.
+- Controle do valor da mão.
+- Solicitação, aceitação e aumento do truco.
+- Identificação do vencedor.
+- Desfazer última ação.
+- Reiniciar partidas.
+
+### Partidas compartilhadas
+- Criação de salas com código de convite.
+- Entrada em partidas por código.
+- Participação de dois jogadores na mesma sala.
+- Sincronização do placar em tempo real com Socket.IO.
+- Controle de versões das atualizações.
+- Revanche sem sair da sala compartilhada.
+
+### Histórico de partidas
+- Registro de partidas finalizadas.
+- Consulta dos resultados anteriores.
+- Atualização do histórico.
+- Indicação do status de sincronização com o MongoDB.
+
+### Outras funcionalidades
+- Sorteador de duplas para até quatro jogadores.
+- Consulta das regras do Truco Paulista e Mineiro.
+- Informações sobre a força das cartas e manilhas.
+- Orientações sobre mão de onze, mão de dez e mão de ferro, conforme a modalidade.
+- Efeitos sonoros durante as partidas.
+- Configurações do aplicativo.
+
+## 🛠️ Tecnologias utilizadas
+
+### Aplicativo
+
+| Tecnologia | Utilização |
+|---|---|
+| React Native | Desenvolvimento da interface |
+| Expo SDK 57 | Ambiente de desenvolvimento |
+| React 19 | Construção dos componentes |
+| React Navigation | Navegação entre telas |
+| AsyncStorage | Armazenamento local |
+| Expo SecureStore | Armazenamento seguro |
+| Expo Audio | Reprodução de efeitos sonoros |
+| Socket.IO Client | Comunicação em tempo real |
 
 ### Backend e banco de dados
 
-- Node.js
-- Express
-- MongoDB
-- MongoDB Atlas
-- dotenv
-- CORS
+| Tecnologia | Utilização |
+|---|---|
+| Node.js | Ambiente de execução |
+| Express 5 | Construção da API |
+| MongoDB Atlas | Banco de dados NoSQL |
+| MongoDB Driver | Comunicação com o banco |
+| Socket.IO | Sincronização das partidas |
+| JWT | Autenticação |
+| bcryptjs | Proteção das senhas |
+| dotenv | Gerenciamento das variáveis de ambiente |
+| CORS | Configuração de acesso entre origens |
 
-## Pré-requisitos
+## 🏗️ Arquitetura do projeto
 
-Antes de executar o projeto, é necessário ter:
+A aplicação utiliza uma arquitetura composta por aplicativo cliente, backend e banco de dados.
 
-- Node.js em uma versão compatível com as dependências do projeto.
-- npm.
+O aplicativo desenvolvido com React Native comunica-se com o backend por meio de requisições HTTP e Socket.IO.
+
+O backend, desenvolvido com Node.js e Express, é responsável pela autenticação, validação das operações, gerenciamento das partidas e comunicação com o MongoDB Atlas.
+
+O Socket.IO permite a sincronização das partidas compartilhadas. Quando um jogador realiza uma alteração, o servidor processa a atualização e transmite o novo estado aos demais participantes da sala.
+
+### Estrutura do banco de dados
+
+O MongoDB utiliza três coleções principais:
+
+| Coleção | Descrição |
+|---|---|
+| `usuarios` | Dados das contas cadastradas |
+| `partidas` | Histórico das partidas individuais |
+| `partidasCompartilhadas` | Dados das salas, participantes e estados das partidas compartilhadas |
+
+Um exemplo demonstrativo da estrutura dessas coleções está disponível em:
+
+`Documentacao/estrutura-mongodb.json`
+
+## 🔐 Autenticação e segurança
+
+A autenticação é realizada pelo backend utilizando JSON Web Token (JWT).
+
+As senhas são protegidas com bcryptjs antes de serem armazenadas no banco de dados.
+
+As requisições protegidas utilizam o cabeçalho:
+
+```http
+Authorization: Bearer TOKEN
+```
+
+O backend valida o token e identifica o usuário responsável pela operação.
+
+Nas partidas compartilhadas, o servidor também verifica se o usuário autenticado pertence à lista de participantes antes de permitir determinadas operações.
+
+As configurações sensíveis são armazenadas em variáveis de ambiente e não devem ser publicadas no repositório.
+
+## ⚙️ Pré-requisitos
+
+Para executar o projeto, é necessário ter:
+
+- Node.js e npm instalados.
 - Git.
-- Android Studio com um emulador Android configurado ou dispositivo Android compatível com Expo Go.
-- Uma instância MongoDB acessível, local ou hospedada no MongoDB Atlas.
-- Credenciais válidas para conexão com o banco de dados.
+- Android Studio com emulador Android configurado, para execução no ambiente Android.
+- Navegador compatível para execução Web.
+- Banco de dados MongoDB Atlas configurado.
+- Credenciais válidas para conexão com o banco.
 
-## Como executar o projeto
+## 🚀 Como executar o projeto
 
 ### 1. Clonar o repositório
 
@@ -59,7 +143,7 @@ Antes de executar o projeto, é necessário ter:
 git clone https://github.com/cleitonhoralino/Marcador-de-Truco.git
 ```
 
-### 2. Acessar a pasta do projeto
+### 2. Entrar na pasta do projeto
 
 ```bash
 cd Marcador-de-Truco
@@ -71,33 +155,52 @@ cd Marcador-de-Truco
 npm install
 ```
 
-### 4. Configurar o backend
-
-Acessar a pasta do backend:
+### 4. Instalar as dependências do backend
 
 ```bash
 cd backend
-```
-
-Instalar as dependências:
-
-```bash
 npm install
 ```
 
-Criar um arquivo chamado `.env` dentro da pasta `backend`, com as configurações necessárias para a conexão ao MongoDB:
+### 5. Configurar as variáveis de ambiente
+
+Dentro da pasta `backend`, criar uma cópia do arquivo de exemplo.
+
+No PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+No terminal Linux ou macOS:
+
+```bash
+cp .env.example .env
+```
+
+Editar o arquivo `backend/.env` e preencher as seguintes variáveis:
 
 ```env
 PORT=3001
 DB_NAME=marcador_truco
 MONGODB_URI=sua_string_de_conexao_mongodb
+JWT_SECRET=sua_chave_secreta
 ```
 
-Substituir `sua_string_de_conexao_mongodb` pela string de conexão válida do banco de dados.
+**Descrição das variáveis:**
 
-**Importante:** o arquivo `.env` contém informações de configuração e credenciais. Ele não deve ser enviado ao GitHub.
+| Variável | Finalidade |
+|---|---|
+| PORT | Porta de execução do backend |
+| DB_NAME | Nome do banco de dados |
+| MONGODB_URI | String de conexão do MongoDB Atlas |
+| JWT_SECRET | Chave secreta utilizada pelo JWT |
 
-### 5. Iniciar o backend
+No MongoDB Atlas, também é necessário configurar as permissões de acesso à rede e ao banco de dados.
+
+**Importante:** o arquivo `.env` contém credenciais e não deve ser enviado ao GitHub.
+
+### 6. Iniciar o backend
 
 Ainda dentro da pasta `backend`, executar:
 
@@ -105,60 +208,107 @@ Ainda dentro da pasta `backend`, executar:
 node server.js
 ```
 
-O terminal deverá informar que a API está disponível na porta 3001 e que a conexão com o banco de dados foi estabelecida.
+O servidor utiliza a porta 3001 por padrão.
 
-Manter esse terminal aberto durante a utilização do aplicativo.
+Quando a inicialização ocorre corretamente, o terminal informa a disponibilidade da API, a conexão com o MongoDB, a autenticação e o Socket.IO.
 
-### 6. Iniciar o aplicativo Expo
+Manter esse terminal aberto.
 
-Abrir outro terminal na pasta raiz do projeto:
+### 7. Iniciar o aplicativo
+
+Abrir outro terminal na pasta principal do projeto:
 
 ```bash
 npx expo start
 ```
 
-### 7. Executar no emulador Android
+Para iniciar o projeto limpando o cache:
 
-Iniciar o emulador pelo Android Studio. Com o Expo em execução, pressionar `a` no terminal para abrir o aplicativo no ambiente Android, quando essa opção estiver disponível.
+```bash
+npx expo start -c
+```
 
-O aplicativo utiliza o endereço `http://10.0.2.2:3001` para acessar a API a partir do emulador padrão do Android Studio.
+### 8. Executar na Web
 
-Em um dispositivo físico, o endereço da API deve ser ajustado para um endereço acessível pela rede do dispositivo, com o backend configurado para aceitar a conexão.
+Com o Expo em execução, pressionar:
 
-## Persistência dos dados
+```text
+w
+```
 
-O aplicativo utiliza o AsyncStorage para manter dados localmente no dispositivo e disponibiliza integração com um backend desenvolvido em Node.js e Express.
+O navegador abrirá a aplicação Web.
 
-O backend permite registrar partidas finalizadas no MongoDB e consultar o histórico armazenado no banco de dados. O aplicativo realiza a sincronização dos registros e apresenta o status correspondente.
+### 9. Executar no Android
 
-A disponibilidade da sincronização remota depende de o backend estar em execução, de a conexão com o MongoDB estar configurada corretamente e de o dispositivo conseguir acessar a API.
+Iniciar o emulador pelo Android Studio e pressionar:
 
-## Estrutura do projeto
+```text
+a
+```
+
+O aplicativo utiliza os seguintes endereços para comunicação com o backend:
+
+| Ambiente | Endereço |
+|---|---|
+| Web | `http://localhost:3001` |
+| Emulador Android | `http://10.0.2.2:3001` |
+
+Para executar em um dispositivo Android físico, é necessário configurar no aplicativo o endereço IP local do computador que está executando o backend. Os dois dispositivos devem estar conectados a uma rede que permita essa comunicação.
+
+## 📂 Estrutura do projeto
 
 ```text
 Marcador-de-Truco/
+│
+├── assets/
+│   └── sounds/
+│
 ├── backend/
 │   ├── server.js
 │   ├── package.json
+│   ├── package-lock.json
+│   ├── .env.example
 │   └── .env
+│
+├── Documentacao/
+│   └── estrutura-mongodb.json
+│
 ├── App.js
+├── AuthScreen.js
+├── app.json
 ├── package.json
 ├── package-lock.json
-├── app.json
 ├── .gitignore
 └── README.md
 ```
 
-O arquivo `.env` é criado localmente e não deve ser versionado no GitHub.
+O arquivo `.env` é criado localmente e não deve ser versionado. O `.env.example` disponibiliza um modelo para configuração do ambiente.
 
-## Escopo do projeto
+## 🧪 Testes e validações
 
-O projeto contempla a implementação das telas, a navegação entre elas, o controle da pontuação, o histórico das partidas, a persistência local e a integração com um backend e banco de dados MongoDB.
+Durante o desenvolvimento, foram realizadas verificações de sintaxe e testes funcionais nos principais recursos do aplicativo.
 
-A aplicação foi desenvolvida no contexto acadêmico da disciplina de Desenvolvimento de Aplicativos Móveis.
+Entre os fluxos verificados estão:
 
-## Autor
+- Cadastro e autenticação de usuários.
+- Criação de partidas individuais.
+- Controle de pontuação.
+- Consulta do histórico.
+- Criação e entrada em salas compartilhadas.
+- Sincronização entre Android e Web.
+- Reinício de partidas compartilhadas sem sair da sala.
 
-Cleiton Horalino
+## 📌 Escopo e melhorias futuras
 
-Projeto acadêmico desenvolvido para a disciplina de Desenvolvimento de Aplicativos Móveis.
+O projeto contempla o gerenciamento de partidas individuais e compartilhadas, autenticação, histórico de resultados, armazenamento local e remoto e sincronização em tempo real.
+
+Entre as possibilidades de evolução estão a integração de inteligência artificial para oferecer orientações durante as partidas, melhorias na configuração de dispositivos físicos e ampliação dos recursos disponíveis.
+
+## 👨‍💻 Autor
+
+**Cleiton Horalino**
+
+Projeto acadêmico desenvolvido individualmente para a disciplina de Desenvolvimento de Aplicativos Móveis.
+
+**Repositório:**
+https://github.com/cleitonhoralino/Marcador-de-Truco
