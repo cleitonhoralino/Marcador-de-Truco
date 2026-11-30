@@ -1898,24 +1898,13 @@ function InicioScreen({
     </View>
   ) : (
     <TouchableOpacity
-  style={styles.botaoPrincipal}
-  onPress={async () => {
-    if (partidaCompartilhada?.partidaId) {
-      const sucesso = await reiniciarPartidaCompartilhada();
-
-      if (!sucesso) return;
-    } else {
-      novaPartida(dados.modalidade);
-    }
-
-    navigation.replace('Partida', {
-      origem: 'Partida',
-      novaPartida: true,
-    });
-  }}
->
-  <Text style={styles.textoBotaoBranco}>Nova partida</Text>
-</TouchableOpacity>
+      style={styles.botaoPrincipal}
+      onPress={() => setEscolhendoModalidade(true)}
+    >
+      <Text style={styles.textoBotaoBranco}>
+        Nova partida
+      </Text>
+    </TouchableOpacity>
   )
 ) : (
   <TouchableOpacity
